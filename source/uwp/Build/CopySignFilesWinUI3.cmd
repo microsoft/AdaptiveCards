@@ -34,7 +34,10 @@ call :checkedCopy %ACROOT%\Release\%ACPATH%%ACUWP%.winmd tosign\%ACPATH%%ACUWP%.
 call :checkedCopy %ACROOT%Release\%ACPATH%%ACUWP%.dll tosign\%ACPATH%Win32\%ACUWP%.dll
 call :checkedCopy %ACROOT%x64\Release\%ACPATH%%ACUWP%.dll tosign\%ACPATH%x64\%ACUWP%.dll
 call :checkedCopy %ACROOT%ARM64\Release\%ACPATH%%ACUWP%.dll tosign\%ACPATH%ARM64\%ACUWP%.dll
-call :checkedCopy %ACROOT%AnyCPU\RendererCsProjection\Release\net10.0-windows10.0.17763.0\RendererCsProjection.dll tosign\%ACPATH%AnyCPU\RendererCsProjection.dll
+for %%F in (net6.0 net8.0 net10.0) do (
+    mkdir tosign\%ACPATH%AnyCPU\%%F
+    call :checkedCopy %ACROOT%AnyCPU\RendererCsProjection\Release\%%F-windows10.0.17763.0\RendererCsProjection.dll tosign\%ACPATH%AnyCPU\%%F\RendererCsProjection.dll
+)
 
 REM AdaptiveCards
 echo %ACPATHOM%
@@ -49,7 +52,10 @@ call :checkedCopy %ACROOT%\Release\%ACPATHOM%%ACOM%.winmd tosign\%ACPATHOM%%ACOM
 call :checkedCopy %ACROOT%Release\%ACPATHOM%%ACOM%.dll tosign\%ACPATHOM%Win32\%ACOM%.dll
 call :checkedCopy %ACROOT%x64\Release\%ACPATHOM%%ACOM%.dll tosign\%ACPATHOM%x64\%ACOM%.dll
 call :checkedCopy %ACROOT%ARM64\Release\%ACPATHOM%%ACOM%.dll tosign\%ACPATHOM%ARM64\%ACOM%.dll
-call :checkedCopy %ACROOT%AnyCPU\ObjectModelCsProjection\Release\net10.0-windows10.0.17763.0\ObjectModelCsProjection.dll tosign\%ACPATHOM%AnyCPU\ObjectModelCsProjection.dll
+for %%F in (net6.0 net8.0 net10.0) do (
+    mkdir tosign\%ACPATHOM%AnyCPU\%%F
+    call :checkedCopy %ACROOT%AnyCPU\ObjectModelCsProjection\Release\%%F-windows10.0.17763.0\ObjectModelCsProjection.dll tosign\%ACPATHOM%AnyCPU\%%F\ObjectModelCsProjection.dll
+)
 
 popd
 goto :end
@@ -62,12 +68,18 @@ call :checkedCopy signed\%ACPATH%%ACUWP%.winmd %ACROOT%Release\%ACPATH%%ACUWP%.w
 call :checkedCopy signed\%ACPATH%Win32\%ACUWP%.dll %ACROOT%Release\%ACPATH%%ACUWP%.dll
 call :checkedCopy signed\%ACPATH%x64\%ACUWP%.dll %ACROOT%x64\Release\%ACPATH%%ACUWP%.dll
 call :checkedCopy signed\%ACPATH%ARM64\%ACUWP%.dll %ACROOT%ARM64\Release\%ACPATH%%ACUWP%.dll
+for %%F in (net6.0 net8.0 net10.0) do (
+    call :checkedCopy signed\%ACPATH%AnyCPU\%%F\RendererCsProjection.dll %ACROOT%AnyCPU\RendererCsProjection\Release\%%F-windows10.0.17763.0\RendererCsProjection.dll
+)
 
 REM AdaptiveCardsObjectModel
 call :checkedCopy signed\%ACPATHOM%%ACOM%.winmd %ACROOT%Release\%ACPATHOM%%ACOM%.winmd
 call :checkedCopy signed\%ACPATHOM%Win32\%ACOM%.dll %ACROOT%Release\%ACPATHOM%%ACOM%.dll
 call :checkedCopy signed\%ACPATHOM%x64\%ACOM%.dll %ACROOT%x64\Release\%ACPATHOM%%ACOM%.dll
 call :checkedCopy signed\%ACPATHOM%ARM64\%ACOM%.dll %ACROOT%ARM64\Release\%ACPATHOM%%ACOM%.dll
+for %%F in (net6.0 net8.0 net10.0) do (
+    call :checkedCopy signed\%ACPATHOM%AnyCPU\%%F\ObjectModelCsProjection.dll %ACROOT%AnyCPU\ObjectModelCsProjection\Release\%%F-windows10.0.17763.0\ObjectModelCsProjection.dll
+)
 
 popd
 goto :end
