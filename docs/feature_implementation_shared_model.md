@@ -16,7 +16,7 @@ Contributing with a new feature can range from adding a new property to an alrea
 
 ## Adding a new element
 
-For the following example we will implement a simple star rating element as defined in the sample feature proposal you can find [here](TODO_Add_a_sample_feature_proposal). 
+For the following example we will implement a simple star rating element as defined in the sample feature proposal for this guide. 
 
 The star rating element is an input element which contains the following properties: 
 * has5StarLimit: Boolean that specifies whether the star rating is limited to 5 or 10 stars.
